@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree-VariableFont_wght.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep navy dark theme */
+    --background: 0.14 0.02 250;
+    --foreground: 0.93 0.01 240;
+    --card: 0.18 0.025 250;
+    --card-foreground: 0.93 0.01 240;
+    --popover: 0.2 0.03 250;
+    --popover-foreground: 0.93 0.01 240;
+
+    /* Teal/cyan primary accent */
+    --primary: 0.72 0.16 200;
+    --primary-foreground: 0.1 0.02 250;
+
+    --secondary: 0.22 0.03 250;
+    --secondary-foreground: 0.85 0.01 240;
+
+    --muted: 0.22 0.025 250;
+    --muted-foreground: 0.56 0.02 240;
+
+    --accent: 0.25 0.035 250;
+    --accent-foreground: 0.93 0.01 240;
+
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.03 250;
+    --input: 0.24 0.03 250;
+    --ring: 0.72 0.16 200;
+
+    /* Message bubble custom colors */
+    --bubble-sent: 0.62 0.19 220;
+    --bubble-sent-end: 0.72 0.16 200;
+    --bubble-sent-fg: 0.98 0.005 240;
+    --bubble-received: 0.22 0.03 250;
+    --bubble-received-fg: 0.9 0.01 240;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.025 252;
+    --sidebar-foreground: 0.9 0.01 240;
+    --sidebar-primary: 0.72 0.16 200;
+    --sidebar-primary-foreground: 0.1 0.02 250;
+    --sidebar-accent: 0.2 0.03 252;
+    --sidebar-accent-foreground: 0.9 0.01 240;
+    --sidebar-border: 0.22 0.02 252;
+    --sidebar-ring: 0.72 0.16 200;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.16 200;
+    --chart-2: 0.65 0.18 280;
+    --chart-3: 0.68 0.16 170;
+    --chart-4: 0.7 0.18 60;
+    --chart-5: 0.62 0.22 340;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 2px;
+  }
+
+  .bubble-sent {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--bubble-sent)) 0%,
+      oklch(var(--bubble-sent-end)) 100%
+    );
+    color: oklch(var(--bubble-sent-fg));
+  }
+
+  .bubble-received {
+    background: oklch(var(--bubble-received));
+    color: oklch(var(--bubble-received-fg));
+  }
+
+  .glass-panel {
+    background: oklch(var(--sidebar) / 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
